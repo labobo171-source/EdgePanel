@@ -121,9 +121,9 @@ private fun EdgePanelApp() {
                     label = { Text("Cloudflare Account ID") },
                     modifier = Modifier.fillMaxWidth(), singleLine = true
                 )
-                PanelAction("BPB Worker Panel", "ورود به مسیر رسمی نصب BPB Wizard")
-                PanelAction("EdgeTunnel", "ورود به مسیر مستقل نصب EdgeTunnel")
-                Text("این دکمه‌ها فعلاً راهنمای رسمی نصب را باز می‌کنند؛ هنوز نصب خودکار پنل انجام نمی‌دهند.", color = Color(0xFFFFD18A), fontSize = 12.sp)
+                PanelAction("BPB Worker Panel", "نصب‌کننده رسمی BPB", "https://wizard.bpb-panel.workers.dev")
+                PanelAction("EdgeTunnel", "نصب‌کننده مستقل EdgeTunnel", "https://edge-panel-wizard.soroush.my.id")
+                Text("نصب‌کننده BPB رسمی است. نصب‌کننده EdgeTunnel در یک Pull Request ادغام‌نشده معرفی شده و ابزار مستقلی از نویسنده آن است؛ پیش از واردکردن توکن، دامنه و مجوزها را بررسی کنید.", color = Color(0xFFFFD18A), fontSize = 12.sp)
             }
 
             InfoCard("آزمایش سلامت Worker", "نشانی Worker مستقرشده را وارد کنید تا پاسخ HTTP بررسی شود.") {
@@ -171,16 +171,11 @@ private fun InfoCard(title: String, subtitle: String, content: @Composable Colum
 }
 
 @Composable
-private fun PanelAction(title: String, subtitle: String) {
+private fun PanelAction(title: String, subtitle: String, url: String) {
     val context = LocalContext.current
     OutlinedButton(
         onClick = {
-            val url = if (title.startsWith("BPB")) {
-                "https://github.com/bia-pain-bache/BPB-Wizard"
-            } else {
-                "https://github.com/cmliu/edgetunnel"
-            }
-            context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+            context.startActivity(android.content.Intent(context, WizardActivity::class.java).putExtra("wizard_url", url))
         },
         modifier = Modifier.fillMaxWidth()
     ) {
