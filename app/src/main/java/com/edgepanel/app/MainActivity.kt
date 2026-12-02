@@ -75,7 +75,18 @@ private fun EdgePanelApp() {
                 }
             }
 
-            InfoCard("اتصال امن Cloudflare", "توکن فقط روی همین دستگاه نگهداری می‌شود و داخل مخزن یا APK قرار نمی‌گیرد.") {
+            InfoCard("اتصال امن Cloudflare", "برای EdgePanel توکن اختصاصی با دسترسی‌های موردنیاز Worker و KV بسازید.") {
+                Button(
+                    onClick = {
+                        val tokenSetupUrl = "https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22workers_scripts%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22workers_kv_storage%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22workers_routes%22%2C%22type%22%3A%22edit%22%7D%5D&accountId=%2A&zoneId=all&name=EdgePanel%20Cloudflare%20Token"
+                        context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(tokenSetupUrl)))
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("ساخت توکن Cloudflare") }
+                Text(
+                    "صفحه رسمی Cloudflare باز می‌شود و مجوزهای Worker و KV از قبل انتخاب شده‌اند. ساخت نهایی و نمایش توکن را باید خودتان در Cloudflare تأیید کنید؛ سپس آن را در کادر زیر وارد کنید.",
+                    color = Color(0xFFFFD18A), fontSize = 12.sp
+                )
                 OutlinedTextField(
                     value = token, onValueChange = { token = it },
                     label = { Text("Cloudflare API Token") },
